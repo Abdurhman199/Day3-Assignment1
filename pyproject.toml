@@ -1,7 +1,7 @@
 [project]
 name = "lms"
 authors = [
-    { name = "Abdulrahman Alkhaldi", email = "Abdurhman1199@hotmail.com"}
+    { name = "Abdurhman Alkhaldi", email = "abdurhman1199@hotmail.com"}
 ]
 description = "course frappe"
 requires-python = ">=3.14"

@@ -1,8 +1,8 @@
 app_name = "lms"
 app_title = "Lms"
-app_publisher = "Abdulrahman Alkhaldi"
+app_publisher = "Abdurhman Alkhaldi"
 app_description = "course frappe"
-app_email = "Abdurhman1199@hotmail.com"
+app_email = "abdurhman1199@hotmail.com"
 app_license = "mit"
 
 # Apps
