@@ -10,6 +10,7 @@
   "course_category",
   "section_break_sqgg",
   "description",
+  "maximum_students",
   "column_break_vylq",
   "status",
   "published_date",
@@ -62,12 +63,17 @@
    "fieldtype": "Table",
    "label": "Lessons",
    "options": "Course Lesson"
+  },
+  {
+   "fieldname": "maximum_students",
+   "fieldtype": "Int",
+   "label": "Maximum Students"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-06-09 14:21:08.587216",
+ "modified": "2026-06-10 14:02:48.125932",
  "modified_by": "Administrator",
  "module": "Lms",
  "name": "Course",
