@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-06-09 11:44:14.376949",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "course_title",
+  "course_category",
+  "section_break_sqgg",
+  "description",
+  "column_break_vylq",
+  "status",
+  "published_date",
+  "lessons_section",
+  "lessons"
+ ],
+ "fields": [
+  {
+   "fieldname": "course_title",
+   "fieldtype": "Data",
+   "label": "Course Title"
+  },
+  {
+   "fieldname": "course_category",
+   "fieldtype": "Link",
+   "label": "Course Category",
+   "options": "Course Category"
+  },
+  {
+   "fieldname": "section_break_sqgg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "column_break_vylq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPublished\nArchived"
+  },
+  {
+   "fieldname": "published_date",
+   "fieldtype": "Date",
+   "label": "Published Date"
+  },
+  {
+   "fieldname": "lessons_section",
+   "fieldtype": "Section Break",
+   "label": "Lessons"
+  },
+  {
+   "fieldname": "lessons",
+   "fieldtype": "Table",
+   "label": "Lessons",
+   "options": "Course Lesson"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-09 14:21:08.587216",
+ "modified_by": "Administrator",
+ "module": "Lms",
+ "name": "Course",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "course_title, course_category",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "course_title",
+ "track_changes": 1
+}
