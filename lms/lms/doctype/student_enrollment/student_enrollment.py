@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import today
+from frappe.utils import today, getdate
 
 
 class StudentEnrollment(Document):
@@ -19,6 +19,8 @@ class StudentEnrollment(Document):
         course: DF.Link | None
         enrollment_date: DF.Date | None
         student: DF.Link | None
+        invitation_code: DF.Link | None
+
     # end: auto-generated types
 
     _DOCTYPE_NAME = "Student Enrollment"
@@ -29,6 +31,7 @@ class StudentEnrollment(Document):
     def validate(self):
         self.validate_course_capacity()
         self.validate_self_enrollment()
+        self.validate_invitation_code()
 
     def validate_course_capacity(self):
         maximum_students = frappe.db.get_value(
@@ -67,4 +70,31 @@ class StudentEnrollment(Document):
                     "Self enrollment is currently disabled. "
                     "Please contact an administrator."
                 )
+            )
+
+    def validate_invitation_code(self):
+        if not self.invitation_code:
+            return
+
+        invitation = frappe.get_doc(
+            "Invitation Code",
+            self.invitation_code
+        )
+
+        if invitation.course != self.course:
+            frappe.throw(
+                _("The selected Invitation Code does not belong to the selected Course.")
+            )
+
+        if invitation.status != "Available":
+            frappe.throw(
+                _("The selected Invitation Code is not available.")
+            )
+
+        if (
+            invitation.valid_until
+            and getdate(invitation.valid_until) < getdate()
+        ):
+            frappe.throw(
+                _("The selected Invitation Code has expired.")
             )

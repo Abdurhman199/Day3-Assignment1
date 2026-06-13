@@ -5,6 +5,21 @@ app_description = "course frappe"
 app_email = "abdurhman1199@hotmail.com"
 app_license = "mit"
 
+
+
+doc_events = {
+    "Student Enrollment": {
+        "after_insert": "lms.events.student_enrollment.after_insert"
+    }
+}
+
+scheduler_events = {
+    "daily": [
+        "lms.tasks.expire_invitation_codes"
+    ]
+}
+
+
 # Apps
 # ------------------
 
